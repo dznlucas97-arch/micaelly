@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Micaelly ❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI'; }
+
+body {
+  overflow: hidden;
+  background: linear-gradient(135deg,#ff4d6d,#ff99ac);
+  color:white;
+}
+
+/* STORIES */
+.stories {
+  display:flex;
+  width:400vw;
+  height:100vh;
+  transition:0.5s;
+}
+
+.page {
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+
+/* BARRA STORIES */
+.progress {
+  position:absolute;
+  top:10px;
+  left:10px;
+  right:10px;
+  display:flex;
+  gap:5px;
+}
+
+.bar {
+  flex:1;
+  height:4px;
+  background:rgba(255,255,255,0.3);
+}
+
+.bar.active {
+  background:white;
+}
+
+/* Nome brilhando */
+.glow {
+  font-size:30px;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow:0 0 10px #fff; }
+  to { text-shadow:0 0 30px #ff1e4d; }
+}
+
+/* Foto */
+img {
+  width:80%;
+  border-radius:20px;
+  margin:15px 0;
+}
+
+/* Texto */
+#texto {
+  font-size:15px;
+  line-height:1.5;
+  max-width:300px;
+}
+
+/* Player */
+.player {
+  margin-top:20px;
+}
+.play {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#fff;
+  color:#ff4d6d;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* Botão */
+.btn {
+  margin-top:20px;
+  padding:10px 20px;
+  background:white;
+  color:#ff4d6d;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Corações */
+.heart {
+  position:absolute;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to { transform:translateY(110vh); }
+}
+
+/* Cupido */
+.cupido {
+  position:absolute;
+  top:20%;
+  left:-100px;
+  font-size:40px;
+  animation:fly 10s linear infinite;
+}
+@keyframes fly {
+  0%{left:-100px;}
+  100%{left:110%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cupido">🏹💘</div>
+
+<div class="progress">
+  <div class="bar active"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<div class="stories" id="stories">
+
+<!-- PAGE 1 -->
+<div class="page">
+  <h1 class="glow">Micaelly ❤️</h1>
+  <p>Arrasta pro lado 👉</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <img src="https://s11.aconvert.com/convert/p3r68-cdx67/x2vae-9tn7k.jpg">
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <p id="texto"></p>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="player">
+    <div class="play" onclick="togglePlay()">▶</div>
+    <input type="range" id="progressBar" style="width:200px;">
+  </div>
+  <div class="btn" onclick="surpresa()">💌 Clique aqui</div>
+</div>
+
+</div>
+
+<audio id="audio">
+<source src="https://s33.aconvert.com/convert/p3r68-cdx67/s4pj5-xndda.mp3">
+</audio>
+
+<script>
+let current = 0;
+const stories = document.getElementById("stories");
+const bars = document.querySelectorAll(".bar");
+
+/* swipe */
+let startX = 0;
+document.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+document.addEventListener("touchend", e => {
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50) next();
+  if(endX - startX > 50) prev();
+});
+
+function next(){
+  if(current < 3){
+    current++;
+    update();
+  }
+}
+function prev(){
+  if(current > 0){
+    current--;
+    update();
+  }
+}
+
+function update(){
+  stories.style.transform = `translateX(-${current * 100}vw)`;
+  bars.forEach((b,i)=> b.classList.toggle("active", i<=current));
+}
+
+/* texto digitando */
+const texto = `Eu nem sei direito como começar isso... porque tudo que envolve você parece difícil de explicar. Em tão pouco tempo, você se tornou alguém que eu penso todos os dias. Seu jeito, sua presença... tudo em você me faz bem. Eu gosto de você de um jeito leve, sincero... e isso já significa muito pra mim.`;
+
+let i=0;
+function escrever(){
+  if(i<texto.length){
+    document.getElementById("texto").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escrever,25);
+  }
+}
+escrever();
+
+/* player */
+const audio = document.getElementById("audio");
+const bar = document.getElementById("progressBar");
+
+function togglePlay(){
+  audio.paused ? audio.play() : audio.pause();
+}
+
+audio.addEventListener("timeupdate", ()=>{
+  bar.max = audio.duration;
+  bar.value = audio.currentTime;
+});
+
+bar.addEventListener("input", ()=>{
+  audio.currentTime = bar.value;
+});
+
+/* surpresa */
+function surpresa(){
+  alert("Você é muito especial pra mim ❤️");
+}
+
+/* corações */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+
+</script>
+
+</body>
+</html>
